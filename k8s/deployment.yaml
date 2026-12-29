@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: navitha-portfolio
+  labels:
+    app: navitha-portfolio
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: navitha-portfolio
+
+  template:
+    metadata:
+      labels:
+        app: navitha-portfolio
+
+    spec:
+      containers:
+        - name: portfolio
+          image: navitha-portfolio:v1
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 80
+
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+
+            limits:
+              memory: "128Mi"
+              cpu: "249m"
